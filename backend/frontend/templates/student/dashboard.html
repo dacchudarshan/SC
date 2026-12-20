@@ -1,0 +1,19 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}Student Overview · SCDLS{% endblock %}
+{% block portal_content %}
+<section class="student-dashboard-page" data-student-dashboard>
+  <div class="page-title"><div><h1>Overview</h1><p>Your parcel and campus locker summary</p></div><button class="refresh-button" type="button" data-refresh-dashboard>Refresh</button></div>
+  <section class="profile-card"><div><span>Student account</span><h3 data-student-name>Loading profile…</h3><p data-student-details></p></div></section>
+  <div class="stats student-overview-parcel-stats">
+    <article class="stat"><div class="stat-icon">P</div><div><span>My Parcels</span><strong data-stat-parcels>—</strong></div></article>
+    <article class="stat"><div class="stat-icon green">R</div><div><span>Ready to Collect</span><strong data-stat-ready>—</strong></div></article>
+  </div>
+  <div class="panel student-recent-parcel-panel">
+    <div class="panel-head"><div><h3>Recent Parcels</h3><p>Parcel status is read from your account.</p></div></div>
+    <div class="table-card"><table class="student-parcel-table"><thead><tr><th>Parcel</th><th>Tracking code</th><th>Locker</th><th>Status</th></tr></thead><tbody data-student-parcels><tr><td colspan="4">Loading parcels…</td></tr></tbody></table></div>
+  </div>
+  <p class="form-error" data-dashboard-error role="alert" hidden></p>
+</section>
+{% endblock %}
+{% block portal_scripts %}<script type="module" src="{% static 'js/student-dashboard.js' %}?v=notifications-v1"></script>{% endblock %}

@@ -1,0 +1,67 @@
+{
+  "split": {
+    "trainRows": 400,
+    "testRows": 100,
+    "testSize": 0.2,
+    "randomState": 42,
+    "stratifiedBy": "availability_label"
+  },
+  "dataset": {
+    "totalRows": 500,
+    "sourceCounts": {
+      "SYNTHETIC": 500
+    },
+    "datasetKindCounts": {
+      "SYNTHETIC": 500
+    }
+  },
+  "environment": {
+    "scikitLearn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "randomForestOccupancy": {
+    "accuracy": 0.99,
+    "precision": 1.0,
+    "recall": 0.9814814814814815,
+    "f1": 0.9906542056074766,
+    "confusionMatrix": [
+      [
+        46,
+        0
+      ],
+      [
+        1,
+        53
+      ]
+    ],
+    "labels": [
+      "AVAILABLE",
+      "OCCUPIED"
+    ]
+  },
+  "isolationForestAnomaly": {
+    "accuracy": 0.93,
+    "precision": 0.6111111111111112,
+    "recall": 1.0,
+    "f1": 0.7586206896551724,
+    "confusionMatrix": [
+      [
+        82,
+        7
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "labels": [
+      "NORMAL",
+      "ANOMALY"
+    ],
+    "evaluationLabelsSource": "anomaly_label column in held-out test rows"
+  },
+  "modelArtifacts": [
+    "random_forest_occupancy.joblib",
+    "isolation_forest_anomaly.joblib"
+  ]
+}

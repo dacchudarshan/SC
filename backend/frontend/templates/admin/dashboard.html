@@ -1,0 +1,43 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}Admin Overview · SCDLS{% endblock %}
+{% block portal_content %}
+<section class="admin-dashboard-page" data-admin-dashboard>
+  <section class="admin-welcome-card" aria-label="Admin welcome">
+    <div class="admin-overview-content-copy">
+      <h1>Good Morning, JSSSTU CAMPUS ADMIN!</h1>
+      <p class="admin-welcome-message">Welcome to your JSSSTU Campus Locker System dashboard. Here's your campus activity overview.</p>
+    </div>
+    <button class="refresh-button admin-overview-refresh" type="button" data-refresh-dashboard>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg>
+      <span>Refresh</span>
+    </button>
+  </section>
+  <div class="stats admin-overview-stats">
+    <article class="stat"><div class="stat-icon">L</div><div><span>Total Lockers</span><strong data-stat-total>—</strong></div></article>
+    <article class="stat"><div class="stat-icon orange">O</div><div><span>Occupied Lockers</span><strong data-stat-occupied>—</strong></div></article>
+    <article class="stat"><div class="stat-icon green">A</div><div><span>Available Lockers</span><strong data-stat-available>—</strong></div></article>
+    <article class="stat"><div class="stat-icon green">C</div><div><span>Connected</span><strong data-stat-connected>—</strong></div></article>
+    <article class="stat"><div class="stat-icon orange">D</div><div><span>Disconnected</span><strong data-stat-disconnected>—</strong></div></article>
+    <article class="stat"><div class="stat-icon orange">!</div><div><span>Active Alerts</span><strong data-stat-alerts>—</strong></div></article>
+    <article class="stat"><div class="stat-icon purple">P</div><div><span>Active Parcels</span><strong data-stat-parcels>—</strong></div></article>
+    <article class="stat"><div class="stat-icon orange">F</div><div><span>Sensor Faults</span><strong data-stat-faults>—</strong></div></article>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Locker Live Status</h3><p>Availability and health are shown independently from connectivity.</p></div></div>
+    <div class="table-card"><table><thead><tr><th>Locker No.</th><th>Locker Location</th><th>Availability Status</th><th>Locker Health</th></tr></thead><tbody data-dashboard-lockers><tr><td colspan="4">Loading locker records…</td></tr></tbody></table></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Wokwi Simulations</h3><p>Open the five existing locker simulations.</p></div></div>
+    <div class="wokwi-simulation-links">
+      <a href="https://wokwi.com/projects/483761797400164353" target="_blank" rel="noopener noreferrer">LOCKER_001 — GJB Block</a>
+      <a href="https://wokwi.com/projects/483766736568539137" target="_blank" rel="noopener noreferrer">LOCKER_002 — SJCE Block</a>
+      <a href="https://wokwi.com/projects/483809465682662401" target="_blank" rel="noopener noreferrer">LOCKER_003 — Central Library Block</a>
+      <a href="https://wokwi.com/projects/483810519699916801" target="_blank" rel="noopener noreferrer">LOCKER_004 — Laboratory Block</a>
+      <a href="https://wokwi.com/projects/483810868831722497" target="_blank" rel="noopener noreferrer">LOCKER_005 — Administrative Block</a>
+    </div>
+  </div>
+  <p class="form-error" data-dashboard-error role="alert" hidden></p>
+</section>
+{% endblock %}
+{% block portal_scripts %}<script type="module" src="{% static 'js/admin-dashboard.js' %}?v=admin-overview-loader-v4"></script>{% endblock %}

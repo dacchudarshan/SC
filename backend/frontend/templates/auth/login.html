@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sign in · SCDLS{% endblock %}
+{% block content %}
+<main class="login-page branding-login{% if request.GET.role != 'student' %} admin-branding-login{% endif %}">
+  <section class="login-brand-panel" aria-label="Campus locker system">
+    <div class="brand-content">
+      <div class="brand-campus">
+        <img src="{% static 'images/jss-stu-logo.png' %}" alt="JSS Science and Technology University">
+        <span>SMART CAMPUS DELIVERY LOCKER SYSTEM</span>
+      </div>
+      <div class="brand-copy">
+        <span class="brand-eyebrow">JSS SCIENCE AND TECHNOLOGY UNIVERSITY</span>
+        {% if request.GET.role == "student" %}
+          <h1>Secure campus parcel collection</h1>
+        {% else %}
+          <h1 class="brand-project-title">IoT-Based Smart Campus Delivery Locker System</h1>
+        {% endif %}
+        <p>Register deliveries, monitor locker health, and collect parcels through a verified campus workflow.</p>
+      </div>
+      <figure class="brand-illustration">
+        <img src="{% static 'images/smart-locker-illustration.svg' %}" alt="Campus delivery lockers and a parcel">
+        <figcaption><i></i><span>SMART · SECURE · CONNECTED</span><i></i></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="login-auth-panel" aria-label="Login">
+    <div class="role-tabs" role="group" aria-label="Choose login role">
+      <button type="button" class="active" data-role-select="ADMIN">Admin</button>
+      <button type="button" data-role-select="STUDENT">Student</button>
+    </div>
+    <div class="login-heading"><h1 id="login-title">Admin Login</h1><p data-login-description>Sign in with your Admin account.</p></div>
+    <form class="role-login-form" data-admin-login>
+        <label for="admin-email">Admin Email</label>
+        <div class="login-input-field">
+          <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="Enter Admin email" required>
+        </div>
+        <label for="admin-password">Password</label>
+        <div class="password-field">
+          <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+          <button type="button" data-toggle-password="admin-password" aria-label="Show password"></button>
+        </div>
+        <div class="form-error" data-admin-error role="alert" hidden></div>
+        <button class="primary" type="submit" data-admin-submit>Login</button>
+        <div class="auth-links"><a href="/forgot/admin">Forgot Password</a></div>
+    </form>
+    <form class="role-login-form" data-admin-security hidden>
+        <label for="admin-security-code">Admin security code</label>
+        <input id="admin-security-code" name="securityCode" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit security code" required>
+        <div class="form-error" data-security-error role="alert" hidden></div>
+        <button class="primary" type="submit">Verify security code</button>
+        <button class="text-button" type="button" data-reset-admin>Use different credentials</button>
+        <div class="auth-links"><a href="/forgot/admin">Forgot Password</a></div>
+    </form>
+    <form class="role-login-form" data-student-login hidden>
+        <label for="student-identifier">Enter Email or SR No</label>
+        <input id="student-identifier" name="identifier" autocomplete="username" placeholder="Enter Email or SR No" required>
+        <label for="student-password">Password</label>
+        <div class="password-field">
+          <input id="student-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+          <button type="button" data-toggle-password="student-password" aria-label="Show password"></button>
+        </div>
+        <div class="captcha-card compact" data-login-captcha hidden>
+          <span>Verification CAPTCHA</span>
+          <b data-captcha-code>------</b>
+          <span data-captcha-timer></span>
+        </div>
+        <div class="captcha-entry" data-captcha-entry hidden>
+          <input name="captchaCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit CAPTCHA">
+          <button type="button" data-refresh-captcha>Refresh</button>
+        </div>
+        <div class="form-error" data-student-error role="alert" hidden></div>
+        <button class="primary" type="submit" data-student-submit>Login</button>
+        <div class="auth-links"><a href="/forgot/student">Forgot Password</a><span aria-hidden="true">|</span><a href="/register/student">Student Registration</a></div>
+    </form>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+  <script type="module" src="{% static 'js/login.js' %}?v=global-login-notifications-v3"></script>
+{% endblock %}

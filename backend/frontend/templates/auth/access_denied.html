@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Access denied · SCDLS{% endblock %}
+{% block content %}
+<main class="login-page branding-login">
+  <section class="login-brand-panel"><div class="brand-content"><div class="brand-campus"><img src="{% static 'images/jss-stu-logo.png' %}" alt="JSS Science and Technology University"><span>SMART CAMPUS DELIVERY LOCKER SYSTEM</span></div><div class="brand-copy"><h1>Campus delivery services</h1><p>Secure access for students and administrators.</p></div></div></section>
+  <section class="login-auth-panel access-denied-content"><div class="login-heading"><h1>Access denied</h1><p>This page is not available for the current account role.</p></div><a class="primary" href="/login">Return to login</a></section>
+</main>
+{% endblock %}

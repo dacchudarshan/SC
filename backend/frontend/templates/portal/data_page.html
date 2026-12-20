@@ -1,0 +1,151 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}{{ page_title }} · SCDLS{% endblock %}
+{% block portal_content %}
+<section class="portal-data-page" data-portal-data-page="{{ page }}">
+  <div class="page-title admin-page-heading"><div><h1>{{ page_title }}</h1><p>{% if page == "admin-students" %}Registration statistics, search and controlled name correction{% else %}{{ page_subtitle }}{% endif %}</p></div></div>
+  <p class="form-error" data-page-error role="alert" hidden></p>
+
+  {% if page == "admin-students" %}
+    <div class="stats admin-student-overview-stats" data-student-overview-stats aria-live="polite">
+      <article class="stat"><div class="stat-icon">U</div><div><span>Total Students</span><strong data-student-stat-total>0</strong></div></article>
+      <article class="stat"><div class="stat-icon green">✓</div><div><span>Active Students</span><strong data-student-stat-active>0</strong></div></article>
+      <article class="stat"><div class="stat-icon purple">C</div><div><span>Branches/Courses</span><strong data-student-stat-branches>0</strong></div></article>
+      <article class="stat"><div class="stat-icon orange">↶</div><div><span>Recent Registrations</span><strong data-student-stat-recent>0</strong></div></article>
+    </div>
+    <section class="admin-student-management-layout" aria-label="Student management">
+      <article class="panel admin-student-registration-card">
+        <div class="panel-head"><h3>Student Registration</h3></div>
+        <div class="admin-student-branch-grid" data-branch-stats aria-live="polite">
+          <div class="admin-student-branch"><span>Computer Science &amp; Engineering</span><strong data-branch-count="cse">0</strong></div>
+          <div class="admin-student-branch"><span>Mechanical Engineering</span><strong data-branch-count="mechanical">0</strong></div>
+          <div class="admin-student-branch"><span>Information Science &amp; Engineering</span><strong data-branch-count="information">0</strong></div>
+          <div class="admin-student-branch"><span>Civil Engineering</span><strong data-branch-count="civil">0</strong></div>
+          <div class="admin-student-branch"><span>Electrical Engineering</span><strong data-branch-count="electrical">0</strong></div>
+          <div class="admin-student-branch"><span>Electronics and Communication Engineering</span><strong data-branch-count="electronics">0</strong></div>
+          <div class="admin-student-branch"><span>Chemical Engineering</span><strong data-branch-count="chemical">0</strong></div>
+          <div class="admin-student-branch"><span>MSc</span><strong data-branch-count="msc">0</strong></div>
+          <div class="admin-student-branch"><span>MBA</span><strong data-branch-count="mba">0</strong></div>
+          <div class="admin-student-branch"><span>MCA</span><strong data-branch-count="mca">0</strong></div>
+        </div>
+      </article>
+      <article class="panel admin-student-search-card">
+        <div class="panel-head"><h3>Search Student by SR Number</h3></div>
+        <form class="stacked admin-student-search-form" data-student-search>
+          <label for="student-search-query">Search Student by SR Number</label>
+          <div class="admin-student-sr-field"><span>UP</span><input id="student-search-query" name="query" type="search" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter 6-digit SR number" required></div>
+          <div class="student-search-actions">
+            <button class="secondary-button" type="button" data-student-search-clear>Clear</button>
+            <button class="primary" type="submit">Search</button>
+          </div>
+        </form>
+        <section class="admin-student-result" data-student-result aria-label="Student details" hidden>
+          <h4>Student Details</h4>
+          <dl class="admin-student-detail-grid">
+            <div><dt>Student Name</dt><dd data-student-detail-name>—</dd></div>
+            <div><dt>Student ID</dt><dd data-student-detail-id>—</dd></div>
+            <div><dt>Email Address</dt><dd data-student-detail-email>—</dd></div>
+            <div><dt>Branch</dt><dd data-student-detail-branch>—</dd></div>
+            <div><dt>Registration Date</dt><dd data-student-detail-date>—</dd></div>
+            <div><dt>Student Status</dt><dd><span class="student-status-badge" data-student-detail-status>—</span></dd></div>
+            <div><dt>Registration Time</dt><dd data-student-detail-time>—</dd></div>
+          </dl>
+          <section class="admin-student-name-edit">
+            <h4>Edit Student Name</h4>
+            <form class="stacked" data-student-name-edit>
+              <label for="student-edit-name">Student name</label>
+              <input id="student-edit-name" name="name" type="text" autocomplete="off" maxlength="255" required>
+              <p class="form-error" data-student-name-error role="alert" hidden></p>
+              <button class="primary" type="submit">UPDATE NAME</button>
+            </form>
+          </section>
+        </section>
+      </article>
+    </section>
+  {% elif page == "admin-lockers" %}
+    <article class="panel"><div class="toolbar admin-locker-table-toolbar"><label>Search lockers<input data-locker-search type="search" placeholder="Locker number / location"></label></div>
+      <p class="workflow-note" data-admin-action-message role="status" hidden></p>
+      <div class="table-card"><table><thead><tr><th>Locker Number</th><th>Location</th><th>Status</th><th>Simulation Connection</th><th>Ultrasonic Sensor</th><th>Magnetic Sensor</th><th>Door Status</th><th>Last Communication</th><th>Action</th></tr></thead><tbody data-locker-rows><tr><td colspan="9">Loading lockers…</td></tr></tbody></table></div>
+    </article>
+  {% elif page == "admin-parcels" %}
+    <div class="parcel-view-tabs"><button type="button" class="parcel-view-tab active" data-parcel-view="action">Parcel Action</button><button type="button" class="parcel-view-tab" data-parcel-view="all">View All Parcels</button></div>
+    <section data-parcel-view-panel="action" class="parcel-view-panel active"><section class="grid-two admin-parcel-action-cards">
+      <article class="panel"><div class="panel-head"><h3>Parcel Registration</h3></div>
+        <form class="stacked" data-parcel-register>
+          <label for="parcel-student">Student name, SR number or email</label><input id="parcel-student" name="studentIdentifier" placeholder="Student name, SR number or email" autocomplete="off" required>
+          <button class="secondary-button" type="button" data-student-lookup>Find student</button>
+          <p class="workflow-note" data-student-match hidden></p>
+          <label for="admin-parcel-name">Parcel name</label><input id="admin-parcel-name" name="parcelName" placeholder="Parcel name (for example, Laptop)" maxlength="120" required>
+          <button class="primary" type="submit" disabled data-register-parcel>Register parcel</button>
+        </form>
+      </article>
+      <article class="panel"><div class="panel-head"><div><h3>Parcel Allocation</h3><p>Allocation follows the displayed sensor and door status in local simulation. Physical operation requires recent authenticated hardware telemetry.</p></div></div>
+        <div class="parcel-allocation-mode-tabs"><button type="button" class="parcel-allocation-mode-tab active" data-allocation-mode="automatic">Automatic Allocation</button><button type="button" class="parcel-allocation-mode-tab" data-allocation-mode="manual">Manual Allocation</button></div>
+        <form class="stacked parcel-allocation-form" data-auto-allocation><h4>Automatic Locker Allocation</h4><p class="workflow-note">Assign an eligible locker for you.</p><label for="auto-parcel">Pending parcel</label><select id="auto-parcel" name="parcelId" data-auto-parcels><option value="">Select pending parcel</option></select><p class="workflow-note" data-auto-proposed>No parcel selected.</p><button class="primary" type="submit" data-auto-confirm disabled>Allocate automatically</button></form>
+        <form class="stacked parcel-allocation-form" data-manual-allocation hidden><h4>Manual Locker Allocation</h4><p class="workflow-note">Choose an eligible locker yourself.</p><label for="manual-parcel">Pending parcel</label><select id="manual-parcel" name="parcelId" data-manual-parcels><option value="">Select pending parcel</option></select><label for="manual-locker">Available locker</label><select id="manual-locker" name="lockerId" data-manual-lockers><option value="">Select available locker</option></select><button class="primary" type="submit" data-manual-confirm disabled>Allocate selected locker</button></form>
+      </article>
+    </section></section>
+    <section data-parcel-view-panel="all" class="parcel-view-panel"><article class="panel admin-parcel-list-card"><div class="panel-head"><h3>All parcels</h3></div><div class="toolbar admin-parcel-table-controls"><input data-parcel-search type="search" placeholder="Search parcel, student, locker or details"><select data-parcel-filter><option value="ALL">Filter: All</option><option value="PENDING">Registered</option><option value="ALLOCATED">Allocated</option><option value="READY">Ready to Collect</option><option value="COLLECTED">Collected</option></select></div><div class="table-card"><table><thead><tr><th>SL. NO.</th><th>PARCEL ID</th><th>STUDENT ID / STUDENT NAME</th><th>PARCEL DETAILS</th><th>LOCKER ID</th><th>ALLOCATION STATUS</th><th>LATEST ACTIVITY</th><th>ACTIONS</th></tr></thead><tbody data-admin-parcels><tr><td colspan="8">Loading parcels…</td></tr></tbody></table></div></article></section>
+  {% elif page == "admin-alerts" %}
+    <div class="admin-alert-filter-bar"><div class="admin-alert-filter" data-alert-filter-menu><select data-alert-filter aria-hidden="true" tabindex="-1"><option value="ALL">All</option><option value="SOLVED">Solved</option><option value="UNSOLVED">Unsolved</option></select><button class="admin-alert-filter-toggle" type="button" data-alert-filter-toggle aria-haspopup="listbox" aria-expanded="false">All <span aria-hidden="true">▾</span></button><div class="admin-alert-filter-dropdown" data-alert-filter-dropdown role="listbox" hidden><button type="button" role="option" data-alert-filter-option="ALL" aria-selected="true">All</button><button type="button" role="option" data-alert-filter-option="SOLVED" aria-selected="false">Solved</button><button type="button" role="option" data-alert-filter-option="UNSOLVED" aria-selected="false">Unsolved</button></div></div></div>
+    <article class="panel admin-alerts-card"><div class="table-card"><table><thead><tr><th>SL. NO.</th><th>LOCKER NO.</th><th>LOCKER LOCATION</th><th>ALERT MESSAGE</th><th>STATUS</th><th>ALERT DATE / TIME</th><th>SOLVED DATE / TIME</th></tr></thead><tbody data-alert-rows><tr><td colspan="7">Loading alerts…</td></tr></tbody></table></div></article>
+  {% elif page == "admin-analytics" %}
+    <section class="grid-two">
+      <article class="panel analytics-card"><div class="panel-head"><div><h3>Locker distribution</h3><p>Current locker states</p></div></div><div data-locker-analytics></div></article>
+      <article class="panel analytics-card"><div class="panel-head"><div><h3>Parcel lifecycle</h3><p>Current parcel states</p></div></div><div data-parcel-analytics></div></article>
+    </section>
+  {% elif page == "admin-history" %}
+    <article class="panel admin-history-card"><div class="panel-head"><h3><span data-history-count>0</span> collected parcels</h3></div><div class="table-card"><table><thead><tr><th>SL. NO.</th><th>PARCEL ID</th><th>PARCEL</th><th>STUDENT</th><th>LOCKER</th><th>STATUS</th><th>COLLECTED DATE &amp; TIME</th></tr></thead><tbody data-history-rows><tr><td colspan="7">Loading history…</td></tr></tbody></table></div></article>
+  {% elif page == "admin-activity" %}
+    <article class="panel"><div class="toolbar"><label>Activity type<select data-activity-filter><option value="ALL">All activities</option><option value="DOOR_OPEN">Door opened</option><option value="DOOR_CLOSED">Door closed</option><option value="PARCEL_CREATED">Parcel registered</option><option value="PARCEL_ALLOCATED">Parcel allocated</option><option value="LOCKER_RELEASED">Locker released</option></select></label></div>
+      <div class="table-card"><table><thead><tr><th>Action</th><th>Details</th><th>Actor</th><th>Time</th></tr></thead><tbody data-activity-rows><tr><td colspan="4">Loading activity…</td></tr></tbody></table></div>
+    </article>
+  {% elif page == "student-parcels" %}
+    <article class="panel"><div class="panel-head"><h3>Register a Parcel</h3><p>Your parcel will appear as registered until an Admin allocates a locker.</p></div>
+      <form class="stacked" data-student-parcel-register><label for="student-parcel-name">Parcel name</label><input id="student-parcel-name" name="parcelName" maxlength="120" required><button class="primary" type="submit">Register parcel</button></form>
+      <p class="workflow-note" data-registration-message role="status" hidden></p>
+    </article>
+    <article class="panel"><div class="panel-head"><h3>My Parcels</h3></div><div class="table-card"><table><thead><tr><th>Tracking</th><th>Parcel</th><th>Locker</th><th>Status</th><th>Date</th></tr></thead><tbody data-student-parcels><tr><td colspan="5">Loading parcels…</td></tr></tbody></table></div></article>
+  {% elif page == "student-collection" %}
+    <section class="grid-two">
+      <article class="panel collection-workflow-panel">
+        <div class="panel-head"><h3>Parcel Collection</h3><p>Select a parcel that is ready to collect.</p></div>
+        <label for="collection-parcel">Ready parcel</label><select id="collection-parcel" data-collection-parcel><option value="">Loading parcels…</option></select>
+        <div data-collection-steps hidden>
+          <div class="captcha-card compact"><b data-collection-captcha>------</b><span data-captcha-timer></span></div>
+          <div class="captcha-entry"><input data-captcha-input inputmode="numeric" maxlength="6" placeholder="Enter 6-digit CAPTCHA"><button type="button" data-captcha-refresh>Generate CAPTCHA</button></div>
+          <button type="button" class="secondary-button" data-captcha-verify>Verify CAPTCHA</button>
+          <button type="button" class="primary workflow-button" data-request-code disabled>Request collection code</button>
+          <p class="workflow-note" data-collection-code-message role="status" hidden></p>
+          <label data-code-field hidden>Collection code<input data-collection-code inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+          <button type="button" class="secondary-button" data-collection-open hidden>Verify and open locker</button>
+          <button type="button" class="secondary-button" data-collection-close hidden>Continue (simulate door close)</button>
+          <button type="button" class="primary" data-collection-confirm hidden>Confirm collection</button>
+        </div>
+        <p class="form-error" data-collection-error role="alert" hidden></p>
+      </article>
+      <article class="panel collection-guide-panel"><div class="panel-head"><h3>Collection Instructions</h3></div><ol><li>Complete the parcel CAPTCHA.</li><li>Verify your proximity to the locker when prompted.</li><li>Request and enter the collection code before it expires.</li><li>Confirm collection after the door is closed.</li></ol></article>
+    </section>
+  {% elif page == "student-history" %}
+    <article class="panel"><div class="table-card"><table><thead><tr><th>Tracking</th><th>Parcel</th><th>Locker</th><th>Status</th><th>Date</th><th>Reason</th></tr></thead><tbody data-student-history><tr><td colspan="6">Loading history…</td></tr></tbody></table></div></article>
+  {% elif page == "student-settings" %}
+    <section class="grid-two">
+      <article class="profile-card" data-profile-card><div><span>Student account</span><h3 data-profile-name>Loading profile…</h3><p data-profile-details></p></div></article>
+      <article class="panel"><div class="panel-head"><h3>Change Password</h3></div>
+        <form class="stacked" data-student-password>
+          <label for="current-password">Current password</label><input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+          <label for="new-password">New password</label><input id="new-password" name="newPassword" type="password" autocomplete="new-password" required>
+          <label for="confirm-password">Confirm new password</label><input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+          <button class="secondary-button" type="button" data-password-captcha>Generate CAPTCHA</button>
+          <p class="captcha-card compact" data-password-captcha-code hidden><b></b><span data-password-captcha-timer></span></p>
+          <label for="password-captcha-input">CAPTCHA code</label><input id="password-captcha-input" name="captchaCode" inputmode="numeric" maxlength="6" required>
+          <button class="primary" type="submit">Change Password</button>
+        </form>
+      </article>
+    </section>
+  {% endif %}
+</section>
+{% endblock %}
+{% block portal_scripts %}
+<script type="module" src="{% static 'js/portal-pages.js' %}?v=alerts-history-notifications-v12"></script>
+{% endblock %}

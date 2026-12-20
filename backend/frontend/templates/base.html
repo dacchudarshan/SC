@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}SCDLS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=students-lower-cards-v2">
+    {% block head %}{% endblock %}
+  </head>
+  <body data-page="{{ page|default:'' }}" data-required-role="{{ required_role|default:'' }}">
+    {% block content %}{% endblock %}
+    {% block scripts %}{% endblock %}
+    <script type="module" src="{% static 'js/password-visibility.js' %}?v=settings-new-fields-only-v2"></script>
+    <script type="module" src="{% static 'js/time.js' %}?v=admin-shared-time-v5"></script>
+    <script type="module" src="{% static 'js/dashboard-notifications.js' %}?v=notification-slow-stack-v4"></script>
+  </body>
+</html>

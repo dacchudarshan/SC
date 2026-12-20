@@ -1,0 +1,67 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}3D View · SCDLS{% endblock %}
+{% block portal_content %}
+<section class="admin-3d-view-page premium-3d-page" data-premium-3d-view>
+  <div class="page-title admin-page-heading">
+    <div><h1>3D View</h1><p>Real-time five-locker digital twin and sensor monitoring</p></div>
+  </div>
+
+  <div class="premium-3d-toolbar" role="toolbar" aria-label="3D locker controls">
+    <div class="premium-3d-mode" role="group" aria-label="Sensor mode">
+      <span class="premium-3d-toolbar-label">Operating mode</span>
+      <button type="button" class="premium-3d-mode-button active" data-premium-mode="automatic" aria-pressed="true">Automatic</button>
+      <button type="button" class="premium-3d-mode-button" data-premium-mode="manual" aria-pressed="false">Manual</button>
+    </div>
+    <div class="premium-3d-live-state"><span class="premium-3d-live-dot" data-premium-live-dot></span><span data-premium-live-status>Connecting to locker API…</span></div>
+    <button class="refresh-button premium-3d-refresh" type="button" data-locker-three-refresh>Refresh state</button>
+  </div>
+
+  <div class="premium-3d-layout">
+    <section class="panel locker-three-panel premium-3d-canvas-card" aria-label="Interactive five-compartment smart locker">
+      <div class="panel-head premium-3d-card-head">
+        <div><h3>Open-space smart locker view</h3><p>Five independent stations · drag to orbit · scroll to zoom · click a door to open it</p></div>
+        <span class="premium-3d-webgl-badge" data-premium-webgl>WebGL</span>
+      </div>
+      <div class="locker-three-scene premium-3d-scene" data-locker-three-scene aria-busy="true">
+        <div class="premium-3d-loading"><span class="premium-3d-spinner"></span><span>Loading Three.js locker model…</span></div>
+      </div>
+      <div class="premium-3d-camera-toolbar" role="group" aria-label="Camera controls">
+        <button type="button" data-camera-view="reset">Reset</button>
+        <button type="button" data-camera-fullscreen>Fullscreen</button>
+      </div>
+      <div class="locker-three-controls premium-3d-locker-controls" data-locker-three-controls role="group" aria-label="Select a locker compartment"></div>
+      <p class="locker-three-status premium-3d-status" data-locker-three-status role="status">Waiting for the Admin session and locker API.</p>
+      <p class="form-error" data-locker-three-error role="alert" hidden></p>
+    </section>
+
+    <aside class="panel premium-3d-info-panel" aria-label="Selected locker details">
+      <div class="panel-head premium-3d-card-head"><div><h3 data-premium-selected-title>LOCKER_001</h3><p data-premium-selected-location>Waiting for API state…</p></div><span class="status" data-premium-selected-status>Unavailable</span></div>
+      <div class="premium-3d-locker-status-grid" data-premium-status-cards></div>
+      <section class="premium-3d-detail-section">
+        <div class="premium-3d-section-title"><h4>Live sensor details</h4><span data-premium-detail-source>API</span></div>
+        <dl class="premium-3d-detail-grid" data-premium-details>
+          <div><dt>Door</dt><dd>Unavailable</dd></div><div><dt>Ultrasonic</dt><dd>Unavailable</dd></div>
+          <div><dt>Magnetic</dt><dd>Unavailable</dd></div><div><dt>Distance</dt><dd>Unavailable</dd></div>
+          <div><dt>Parcel</dt><dd>Unavailable</dd></div><div><dt>Last update</dt><dd>—</dd></div>
+        </dl>
+      </section>
+      <section class="premium-3d-manual-section" data-premium-manual-section hidden>
+        <div class="premium-3d-section-title"><h4>Manual sensor reading</h4><span class="premium-3d-manual-badge">MANUAL</span></div>
+        <form class="stacked premium-3d-manual-form" data-manual-3d-reading>
+          <label for="manual-locker">Locker<select id="manual-locker" name="lockerId" required data-premium-manual-locker></select></label>
+          <label for="manual-distance">Ultrasonic distance (cm)<input id="manual-distance" name="distanceCm" type="number" min="0" max="400" step="0.1" value="15" required></label>
+          <div class="premium-3d-form-row"><label for="manual-door">Door<select id="manual-door" name="doorStatus"><option value="CLOSED">CLOSED</option><option value="OPEN">OPEN</option></select></label><label for="manual-ultrasonic">Ultrasonic<select id="manual-ultrasonic" name="ultrasonicStatus"><option value="HEALTHY">HEALTHY</option><option value="UNHEALTHY">UNHEALTHY</option></select></label></div>
+          <label for="manual-magnetic">Magnetic sensor<select id="manual-magnetic" name="magneticStatus"><option value="HEALTHY">HEALTHY</option><option value="UNHEALTHY">UNHEALTHY</option></select></label>
+          <button class="primary" type="submit">Save manual reading</button>
+        </form>
+      </section>
+      <section class="premium-3d-activity-section"><div class="premium-3d-section-title"><h4>Live activity</h4><span>latest first</span></div><ol class="premium-3d-activity" data-premium-activity><li>Waiting for the first API update.</li></ol></section>
+      <p class="locker-three-details premium-3d-legacy-details" data-locker-three-details role="status">No locker selected.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block portal_scripts %}
+<script type="module" src="{% static 'js/premium-3d-view.js' %}?v=premium-locker-v16"></script>
+{% endblock %}

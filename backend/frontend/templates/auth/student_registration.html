@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Student registration · SCDLS{% endblock %}
+{% block content %}
+<main class="login-page branding-login">
+  <section class="login-brand-panel">
+    <div class="brand-content">
+      <div class="brand-campus"><img src="{% static 'images/jss-stu-logo.png' %}" alt="JSS Science and Technology University"><span>SMART CAMPUS DELIVERY LOCKER SYSTEM</span></div>
+      <div class="brand-copy"><span class="brand-eyebrow">STUDENT PORTAL</span><h1>Create your account</h1><p>Use your official college details to access campus parcel services.</p></div>
+      <figure class="brand-illustration"><img src="{% static 'images/smart-locker-illustration.svg' %}" alt="Campus delivery lockers and a parcel"></figure>
+    </div>
+  </section>
+  <section class="login-auth-panel" aria-labelledby="registration-title">
+    <div class="login-heading"><h1 id="registration-title">Create student account</h1><p>Each account requires an individual SR number.</p></div>
+    <form class="role-login-form registration-form" data-student-registration>
+      <label for="student-name">Student name</label>
+      <input id="student-name" name="fullName" autocomplete="name" placeholder="Enter your name" required>
+      <label for="student-sr-digits">College SR number</label>
+      <div class="sr-number-field"><span>UP</span><input id="student-sr-digits" name="srDigits" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6 digits" required></div>
+      <label for="student-email-name">Official college email</label>
+      <div class="fixed-suffix"><input id="student-email-name" name="username" pattern="[a-z]+" placeholder="Email username" required><span>@jssstu.in</span></div>
+      <label for="student-branch">Branch / Course</label>
+      <select id="student-branch" name="branch" required>
+        <option value="">Select Your Branch / Course</option>
+        <option>Computer Science &amp; Engineering</option>
+        <option>Mechanical Engineering</option>
+        <option>Information Science &amp; Engineering</option>
+        <option>Civil Engineering</option>
+        <option>Electrical Engineering</option>
+        <option>Electronics and Communication Engineering</option>
+        <option>Chemical Engineering</option>
+        <option>MSc</option>
+        <option>MBA</option>
+        <option>MCA</option>
+      </select>
+      <label for="student-register-password">Password</label>
+      <input id="student-register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="student-confirm-password">Confirm password</label>
+      <input id="student-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+      <div class="form-error" data-registration-error role="alert" hidden></div>
+      <div class="form-success" data-registration-success role="status" hidden></div>
+      <button class="primary" type="submit">Register student</button>
+      <div class="auth-links"><a href="/login?role=student">Already registered? Sign in</a></div>
+    </form>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/student-registration.js' %}?v=notifications-v1"></script>{% endblock %}

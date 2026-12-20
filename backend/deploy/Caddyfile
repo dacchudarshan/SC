@@ -1,0 +1,50 @@
+# Set DOMAIN only to an operator-owned public DNS name. Caddy's automatic
+# HTTPS also requires public DNS to point here and ports 80/443 to reach Caddy.
+# The request_body max_size directive requires Caddy v2.10+ (experimental).
+{$DOMAIN} {
+	@websocket path /ws/*
+
+	handle @websocket {
+		reverse_proxy backend-asgi:8001
+	}
+
+	@sensor_ingest {
+		method POST
+		path /api/sensors/readings/
+	}
+
+	handle @sensor_ingest {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy backend-prod:8000 {
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 15s
+				read_timeout 15s
+				write_timeout 15s
+			}
+		}
+	}
+
+	@health {
+		method GET HEAD
+		path /api/health/
+	}
+
+	handle @health {
+		reverse_proxy backend-prod:8000 {
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 15s
+				read_timeout 15s
+				write_timeout 15s
+			}
+		}
+	}
+
+	# Deliberately do not publish Django admin, student pages, or other APIs here.
+	handle {
+		respond "Not Found" 404
+	}
+}

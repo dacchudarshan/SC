@@ -1,0 +1,39 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}Admin Settings · SCDLS{% endblock %}
+{% block portal_content %}
+<section class="admin-settings-page">
+  <div class="page-title admin-page-heading"><div><h1>Admin Settings</h1><p>Change your account security credentials.</p></div></div>
+  <div class="admin-settings-cards">
+    <article class="panel settings-card">
+      <div class="panel-head"><div><h3>Change Admin Password</h3><p>Verify your current password and Admin security code.</p></div></div>
+      <form class="stacked" data-change-password>
+        <label for="password-current">Current password</label><input id="password-current" name="currentPassword" type="password" autocomplete="current-password" required>
+        <label for="password-security">Admin security code</label><input id="password-security" name="securityCode" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+        <label for="password-new">New password</label><input id="password-new" name="newPassword" type="password" minlength="12" autocomplete="new-password" required>
+        <label for="password-confirm">Confirm new password</label><input id="password-confirm" name="confirmPassword" type="password" minlength="12" autocomplete="new-password" required>
+        <div class="captcha-card compact" data-password-captcha hidden><img data-password-image alt="Verification CAPTCHA"><span data-password-timer></span></div>
+        <label for="password-captcha-input" data-password-captcha-label hidden>CAPTCHA</label><input id="password-captcha-input" name="captchaCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-password-captcha-input hidden>
+        <p class="form-error" data-password-error role="alert" hidden></p>
+        <p class="form-success" data-password-success role="status" hidden></p>
+        <button class="primary" type="submit">Update password</button>
+      </form>
+    </article>
+    <article class="panel settings-card">
+      <div class="panel-head"><div><h3>Change Security Code</h3><p>Verify your password and current security code.</p></div></div>
+      <form class="stacked" data-change-security>
+        <label for="security-password">Current password</label><input id="security-password" name="password" type="password" autocomplete="current-password" required>
+        <label for="security-current">Current 6-digit security code</label><input id="security-current" name="currentCode" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+        <label for="security-new">New 6-digit security code</label><input id="security-new" name="newCode" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+        <label for="security-confirm">Confirm new security code</label><input id="security-confirm" name="confirmNewCode" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+        <div class="captcha-card compact" data-security-captcha hidden><img data-security-image alt="Verification CAPTCHA"><span data-security-timer></span></div>
+        <label for="security-captcha-input" data-security-captcha-label hidden>CAPTCHA</label><input id="security-captcha-input" name="captchaCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-security-captcha-input hidden>
+        <p class="form-error" data-security-error role="alert" hidden></p>
+        <p class="form-success" data-security-success role="status" hidden></p>
+        <button class="primary" type="submit">Update security code</button>
+      </form>
+    </article>
+  </div>
+</section>
+{% endblock %}
+{% block portal_scripts %}<script type="module" src="{% static 'js/admin-settings.js' %}?v=notifications-v1"></script>{% endblock %}

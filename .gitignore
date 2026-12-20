@@ -1,0 +1,38 @@
+/.env
+/.backups/
+/iot/wokwi/locker_*/secrets.py
+/iot/wokwi/**/__pycache__/
+
+# Python environments and generated files
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local databases and backups
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.bak
+*.backup
+
+# Local secrets and credentials
+.env.*
+!.env.example
+secrets.py
+*.pem
+*.key
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+
+# Local editor configuration
+.vscode/
+**/.vscode/

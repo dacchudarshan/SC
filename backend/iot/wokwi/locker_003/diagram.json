@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Smart Campus Delivery Locker System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-pi-pico-w",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": { "env": "micropython-20241129-v1.24.1" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": -130,
+      "left": 250,
+      "attrs": { "distance": "153" }
+    },
+    { "type": "wokwi-slide-switch", "id": "door", "top": 119.6, "left": 252.7, "attrs": {} },
+    { "type": "wokwi-led", "id": "green", "top": 230, "left": 250, "attrs": { "color": "green" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgreen",
+      "top": 230,
+      "left": 330,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-led", "id": "red", "top": 280, "left": 250, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "rred",
+      "top": 280,
+      "left": 330,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 350,
+      "left": 250,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "ultrasonic:VCC", "pico:VBUS", "red", [] ],
+    [ "ultrasonic:GND", "pico:GND.1", "black", [] ],
+    [ "ultrasonic:TRIG", "pico:GP18", "green", [] ],
+    [ "ultrasonic:ECHO", "pico:GP19", "green", [] ],
+    [ "door:1", "pico:GND.2", "black", [] ],
+    [ "door:2", "pico:GP21", "green", [] ],
+    [ "green:A", "pico:GP14", "green", [] ],
+    [ "green:C", "rgreen:1", "green", [] ],
+    [ "rgreen:2", "pico:GND.3", "black", [] ],
+    [ "red:A", "pico:GP15", "red", [] ],
+    [ "red:C", "rred:1", "red", [] ],
+    [ "rred:2", "pico:GND.4", "black", [] ],
+    [ "buzzer:1", "pico:GP27", "green", [] ],
+    [ "buzzer:2", "pico:GND.5", "black", [] ]
+  ],
+  "dependencies": {}
+}

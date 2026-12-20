@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Session expired · SCDLS{% endblock %}
+{% block content %}
+<main class="login-page branding-login">
+  <section class="login-brand-panel"><div class="brand-content"><div class="brand-campus"><img src="{% static 'images/jss-stu-logo.png' %}" alt="JSS Science and Technology University"><span>SMART CAMPUS DELIVERY LOCKER SYSTEM</span></div><div class="brand-copy"><h1>Campus delivery services</h1><p>Your secure campus session has ended.</p></div></div></section>
+  <section class="login-auth-panel access-denied-content"><div class="login-heading"><h1>Session expired</h1><p>Please sign in again to continue.</p></div><a class="primary" href="/login?role={{ role|lower }}">Sign in</a></section>
+</main>
+{% endblock %}

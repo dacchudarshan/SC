@@ -1,0 +1,14 @@
+.env
+.venv/
+frontend/node_modules/
+frontend/dist/
+smartlockers.sqlite3
+database/backups/
+__pycache__/
+*.py[cod]
+iot/wokwi/build/
+iot/wokwi/secrets.py
+iot/wokwi/locker_*/secrets.py
+iot/wokwi/secrets.h
+iot/wokwi/arduino_secrets.h
+iot/pico_w/*/secrets.py

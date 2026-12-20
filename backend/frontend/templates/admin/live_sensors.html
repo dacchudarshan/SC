@@ -1,0 +1,51 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}Live Sensors Monitoring · SCDLS{% endblock %}
+{% block portal_content %}
+<section class="admin-live-sensors-page" data-live-sensors>
+  <div class="page-title admin-page-heading"><div><h1>Live Sensors Monitoring</h1><p>Persisted sensor readings and device freshness for connected lockers</p></div></div>
+  <section class="panel manual-sensor-entry">
+    <div class="panel-head"><div><h3>Enter Manual Sensor Reading</h3><p>Admin-only. Entries are labeled MANUAL and never update hardware connection status.</p></div></div>
+    <form class="manual-sensor-form" data-manual-reading>
+      <label>Locker ID<select name="lockerId" required data-locker-options><option value="">Loading lockers…</option></select></label>
+      <label>Distance (cm)<input name="distanceCm" type="number" min="0" max="400" step="0.1" value="35" required></label>
+      <label>Door status<select name="doorStatus"><option value="OPEN">OPEN</option><option value="CLOSED" selected>CLOSED</option></select></label>
+      <label>Ultrasonic sensor<select name="ultrasonicStatus"><option value="HEALTHY" selected>HEALTHY</option><option value="UNHEALTHY">UNHEALTHY</option></select></label>
+      <label>Magnetic sensor<select name="magneticStatus"><option value="HEALTHY" selected>HEALTHY</option><option value="UNHEALTHY">UNHEALTHY</option></select></label>
+      <button class="secondary-button" type="submit" data-manual-submit>Save manual reading</button>
+    </form>
+    <p class="form-success" data-manual-success role="status" hidden></p>
+    <p class="form-error" data-manual-error role="alert" hidden></p>
+  </section>
+  <section class="panel live-sensor-graphs">
+    <div class="panel-head"><div><h3>Live Sensor Graphs</h3><p>Five-locker distance, door and health readings.</p></div></div>
+    <div class="live-sensor-chart-grid">
+      <article><h4>Ultrasonic Distance</h4><div data-distance-chart></div></article>
+      <article><h4>Parcel Detection</h4><div data-parcel-chart></div></article>
+      <article><h4>Magnetic Door Status</h4><div data-door-chart></div></article>
+      <article><h4>Sensor Health / Connection</h4><div data-health-chart></div></article>
+    </div>
+  </section>
+  <section class="panel admin-overview-telemetry" aria-label="Persisted sensor monitoring" aria-busy="true">
+    <div class="panel-head"><div><h3>Locker Sensor Status</h3><p data-sensor-summary>Loading persisted readings…</p><p data-sensor-stream-status role="status">WebSocket connecting; REST refresh remains active.</p></div><span class="status" data-sensor-connection>Loading</span></div>
+    <p class="form-error" data-sensor-error role="alert" hidden></p>
+    <div class="sensor-device-table">
+      <table>
+        <thead><tr><th>LOCKER ID</th><th>DISTANCE</th><th>DOOR</th><th>ULTRASONIC STATUS</th><th>MAGNETIC STATUS</th><th>AVAILABILITY</th><th>PARCEL</th><th>SENSOR HEALTH</th><th>CONNECTION</th><th>LAST UPDATED</th><th>SOURCE</th></tr></thead>
+        <tbody data-sensor-rows><tr><td colspan="11">Loading stored sensor readings…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel" data-observer-panel aria-busy="true" aria-label="Local and cloud observers">
+    <div class="panel-head"><div><h3>Platform Observers</h3><p>Local API/database health and optional cloud database history.</p></div></div>
+    <p data-local-observer role="status">Loading local observer…</p>
+    <p data-cloud-observer role="status">Loading cloud observer…</p>
+    <p class="form-error" data-observer-error role="alert" hidden></p>
+  </section>
+  <section class="panel manual-sensor-history" aria-label="Manual sensor reading history">
+    <div class="panel-head"><div><h3>Manual Sensor Readings</h3><p>Admin entries are displayed separately from device connection state.</p></div></div>
+    <div class="sensor-device-table"><table><thead><tr><th>Locker</th><th>Distance</th><th>Door</th><th>Ultrasonic</th><th>Magnetic</th><th>Overall health</th><th>Source</th><th>Recorded</th></tr></thead><tbody data-manual-history><tr><td colspan="8">Loading manual history…</td></tr></tbody></table></div>
+  </section>
+</section>
+{% endblock %}
+{% block portal_scripts %}<script type="module" src="{% static 'js/live-sensors.js' %}?v=no-page-refresh-control-v4"></script>{% endblock %}

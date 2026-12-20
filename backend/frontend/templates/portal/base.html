@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="app-shell {{ portal_class|default:'' }}">
+  <aside class="portal-sidebar">
+    <a class="brand" href="/{{ required_role|lower }}/dashboard"><span class="brand-mark" aria-hidden="true">S</span><b>SCDLS·JSSSTU</b></a>
+    <nav aria-label="{{ required_role|title }} navigation">
+      {% for link in navigation %}
+        <a href="{{ link.path }}"{% if link.active %} class="active" aria-current="page"{% endif %}>
+          <span class="nav-icon" aria-hidden="true">{% if link.label == "Overview" %}<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{% elif link.label == "Students" %}<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M17 15c2.5.2 4 1.8 4 4"/></svg>{% elif link.label == "Lockers & Sensors" %}<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>{% elif link.label == "3D View" %}<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>{% elif link.label == "Live Sensors Monitoring" %}<svg viewBox="0 0 24 24"><path d="M4 14c2-6 4-6 6 0s4 6 6 0 4-6 4 0"/><path d="M4 20h16"/></svg>{% elif link.label == "Parcels" %}<svg viewBox="0 0 24 24"><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg>{% elif link.label == "Alerts" %}<svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>{% elif link.label == "Analytics" %}<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="M7 16v-4M11 16V8M15 16v-7M19 16v-3"/></svg>{% elif link.label == "History" %}<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg>{% else %}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.1H15v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1V14h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>{% endif %}</span>
+          <span>{{ link.label }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+    <button class="logout" type="button" data-logout><span aria-hidden="true">↪</span><span>Logout</span></button>
+  </aside>
+  <div class="workspace">
+    <header class="portal-dashboard-header">
+      <div><p>JSSSTU CAMPUS LOCKER SYSTEM</p><h2>{% if required_role == "ADMIN" %}Admin / Delivery workspace{% else %}{{ required_role|title }} workspace{% endif %}</h2></div>
+      <div class="portal-header-account">
+        <div class="portal-header-tools">
+          <p class="portal-header-clock" data-portal-header-clock aria-label="Current date and time in Asia/Kolkata"></p>
+          <button class="portal-theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" data-theme-toggle>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
+          {% if required_role == "STUDENT" %}
+            <div class="student-notification-bell" data-student-notifications>
+              <button class="student-bell-button" type="button" aria-label="Open student notifications" aria-expanded="false" data-notifications-toggle>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+                <span class="student-bell-badge" data-notification-count></span>
+              </button>
+              <div class="student-bell-dropdown" role="dialog" aria-label="Notifications" data-notification-menu hidden>
+                <div class="student-bell-heading"><b>Notifications</b><button type="button" class="student-bell-clear" data-notifications-clear hidden>Clear All</button></div>
+                <p class="form-error" data-notifications-error role="alert" hidden></p>
+                <div data-notification-list><div class="student-bell-empty">Loading notifications…</div></div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+        <div class="profile"><div class="avatar"{% if required_role != "ADMIN" %} data-user-initial{% endif %}>{% if required_role == "ADMIN" %}J{% else %}{{ request.portal_user.name|slice:":1"|default:"U" }}{% endif %}</div><div>{% if required_role == "ADMIN" %}<b>JSSSTU CAMPUS ADMIN</b><span>Admin</span>{% else %}<b data-user-name>{{ request.portal_user.name|default:"Account" }}</b><span>{{ required_role|title }}</span>{% endif %}</div></div>
+      </div>
+    </header>
+    <p class="form-error" data-portal-error role="alert" hidden></p>
+    <main>
+      {% block portal_content %}{% endblock %}
+    </main>
+    <footer class="dashboard-footer">© 2026 Darshan K N. All rights reserved.</footer>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script type="module" src="{% static 'js/portal.js' %}?v=notifications-v1"></script>
+  <script type="module" src="{% static 'js/portal-preferences.js' %}?v=admin-sidebar-rail-v2"></script>
+  {% if required_role == "STUDENT" %}<script type="module" src="{% static 'js/student-notifications.js' %}?v=notifications-v1"></script>{% endif %}
+  {% if required_role == "ADMIN" %}<script type="module" src="{% static 'js/admin-notifications.js' %}?v=notifications-v1"></script>{% endif %}
+  {% block portal_scripts %}{% endblock %}
+{% endblock %}
