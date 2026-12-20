@@ -1,4 +1,5 @@
 /.env
+/.env.render
 /.backups/
 /iot/wokwi/locker_*/secrets.py
 /iot/wokwi/**/__pycache__/
